@@ -1,0 +1,80 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++",
+                "CMAKE_Fortran_COMPILER": "gfortran",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "debug",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_FLAGS_DEBUG": "-O0 -g3",
+                "CMAKE_CXX_FLAGS_DEBUG": "-O0 -g3",
+                "CMAKE_Fortran_FLAGS_DEBUG": "-O0 -g3 -fcheck=all -fbacktrace"
+            }
+        },
+        {
+            "name": "scalar",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG -march=native -fno-tree-vectorize -ffp-contract=off",
+                "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG -march=native -fno-tree-vectorize -ffp-contract=off",
+                "CMAKE_Fortran_FLAGS_RELEASE": "-O3 -march=native -fno-tree-vectorize -ffp-contract=off"
+            }
+        },
+        {
+            "name": "release",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG -march=native -ffp-contract=off",
+                "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG -march=native -ffp-contract=off",
+                "CMAKE_Fortran_FLAGS_RELEASE": "-O3 -march=native -ffp-contract=off"
+            }
+        },
+        {
+            "name": "profile",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "CMAKE_C_FLAGS_RELWITHDEBINFO": "-O3 -g -DNDEBUG -march=native -ffp-contract=off -fno-omit-frame-pointer",
+                "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O3 -g -DNDEBUG -march=native -ffp-contract=off -fno-omit-frame-pointer",
+                "CMAKE_Fortran_FLAGS_RELWITHDEBINFO": "-O3 -g -march=native -ffp-contract=off -fno-omit-frame-pointer"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "debug",
+            "configurePreset": "debug"
+        },
+        {
+            "name": "scalar",
+            "configurePreset": "scalar"
+        },
+        {
+            "name": "release",
+            "configurePreset": "release"
+        },
+        {
+            "name": "profile",
+            "configurePreset": "profile"
+        }
+    ]
+}
