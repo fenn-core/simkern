@@ -9,10 +9,18 @@ A collection of numerical kernels implemented in Fortran, C++20, AVX2, and AVX-5
 
 | Kernel | Fortran | C++ | AVX2 | AVX-512 |
 |:-------|:-------:|:---:|:----:|:-------:|
-| heat3d | —       | ✓   | —    | —       |
-| heat2d | —       | —   | —    | —       |
+| heat3d | —       | ✓   |  —   | —       |
+
+
+
+# External Dependencies
+
+- **[Google Benchmark](https://github.com/google/benchmark)** 
+
+Google Benchmark is linked into the benchmark executables through CMake.
 
 
 # License
 
 Licensed under the [MIT License](LICENSE).
+
