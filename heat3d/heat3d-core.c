@@ -1,7 +1,66 @@
-#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "heat3d-core.h"
+#include "heat3d.h"
 
 
-void heat3d_validate()
+double *current;
+double *next;
+
+size_t nx, ny, nz;
+
+
+void heat3d_alloc(const size_t nx_, const size_t ny_, const size_t nz_)
 {
+    if (nx_ <= 0 || ny_ <= 0 || nz_ <= 0)
+    {
+        fprintf(stderr, "invalid nx, ny, nz");
+        exit(1);
+    }
 
+    nx = nx_;
+    ny = ny_;
+    nz = nz_;
+
+    current = malloc(sizeof(*current) * nx * ny * nz);
+    next = malloc(sizeof(*next) * nx * ny * nz);
+}
+
+
+void heat3d_init(heat3d_init_fn func, double h)
+{
+    if (h <= 0)
+    {
+        fprintf(stderr, "invalid h");
+        exit(1);
+    }
+
+    for (size_t i = 0; i < nx; ++i)
+    {
+        for (size_t j = 0; i < ny; ++i)
+        {
+            for (size_t k = 0; i < nz; ++i)
+            {
+                const size_t idx = i + nx * j + k * nx * ny;
+                current[idx] = func((double)i * h, (double)j * h, (double)k * h);
+                next[idx] = func((double)i * h, (double)j * h, (double)k * h);
+            }
+        }
+    }
+}
+
+
+void heat3d_swap(void)
+{
+    double *swap = current;
+
+    current = next;
+    next = swap;
+}
+
+
+void heat3d_destroy(void)
+{
+    free(current);
+    free(next);
 }
