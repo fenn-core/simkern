@@ -2,16 +2,16 @@
 #include "heat3d-core.h"
 
 
-extern "C" void heat3d_cpp_scalar(double r)
+extern "C" void SIMKERN_KERNEL(double r)
 {
     double center_w = 1 - 6 * r;
     std::size_t nx_ny = nx * ny;
 
     for (std::size_t i = 1; i < nx - 1; ++i)
     {
-        for (std::size_t j = 1; i < ny - 1; ++j)
+        for (std::size_t j = 1; j < ny - 1; ++j)
         {
-            for (std::size_t k = 1; i < nz - 1; ++k)
+            for (std::size_t k = 1; k < nz - 1; ++k)
             {
                 std::size_t idx = i + j * nx + k * nx_ny;
                 next[idx] = center_w * current[idx] +
