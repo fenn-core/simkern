@@ -33,7 +33,7 @@ set(SIMKERN_AVX2
         -fno-tree-vectorize
 )
 
-set(SIMKERN_AVX512
+set(SIMKERN_AVX_512
         -O3
         -mavx512f
         -ffp-contract=off
