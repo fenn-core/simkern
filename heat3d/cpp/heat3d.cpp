@@ -25,6 +25,9 @@ extern "C" void SIMKERN_KERNEL(double r)
             }
         }
     }
+
+    heat3d_swap();
+
 #ifdef SIMKERN_OUTPUT
     FILE* file = std::fopen("output/heat3d/snapshot.bin", "wb");
 

@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "heat3d-core.h"
@@ -12,7 +13,7 @@ size_t nx, ny, nz;
 
 void heat3d_alloc(const size_t nx_, const size_t ny_, const size_t nz_)
 {
-    if (nx_ <= 0 || ny_ <= 0 || nz_ <= 0)
+    if (nx_ == 0 || ny_ == 0 || nz_ == 0 || nz_ > SIZE_MAX / nx_ / ny_ / sizeof(*current))
     {
         fprintf(stderr, "invalid nx, ny, nz");
         exit(1);
@@ -24,6 +25,12 @@ void heat3d_alloc(const size_t nx_, const size_t ny_, const size_t nz_)
 
     current = malloc(sizeof(*current) * nx * ny * nz);
     next = malloc(sizeof(*next) * nx * ny * nz);
+
+    if (current == NULL || next == NULL)
+    {
+        fprintf(stderr, "allocation failure");
+        exit(1);
+    }
 }
 
 
@@ -37,13 +44,14 @@ void heat3d_init(heat3d_init_fn func, double h)
 
     for (size_t i = 0; i < nx; ++i)
     {
-        for (size_t j = 0; j < ny; ++i)
+        for (size_t j = 0; j < ny; ++j)
         {
-            for (size_t k = 0; k < nz; ++i)
+            for (size_t k = 0; k < nz; ++k)
             {
                 const size_t idx = i + nx * j + k * nx * ny;
-                current[idx] = func((double)i * h, (double)j * h, (double)k * h);
-                next[idx] = func((double)i * h, (double)j * h, (double)k * h);
+                const double t = func((double)i * h, (double)j * h, (double)k * h);
+                current[idx] = t;
+                next[idx] = t;
             }
         }
     }

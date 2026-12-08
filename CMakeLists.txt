@@ -72,6 +72,13 @@ simkern_add_backend(
         SIMKERN_AVX_512
 )
 
+simkern_add_backend(
+        heat3d
+        fortran
+        fortran/heat3d.f90
+        SIMKERN_FORTRAN
+)
+
 simkern_add_benchmark(
         heat3d
         experiments/heat3d/benchmark.cpp

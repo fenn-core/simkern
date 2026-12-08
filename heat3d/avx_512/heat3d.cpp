@@ -1,7 +1,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <immintrin.h>
-#include "heat3d.h"
+#include "heat3d-core.h"
 
 #ifdef SIMKERN_OUTPUT
 #include <cstdio>
@@ -72,6 +72,9 @@ extern "C" void heat3d_avx_512(double r)
             }
         }
     }
+
+    heat3d_swap();
+
 #ifdef SIMKERN_OUTPUT
     FILE* file = std::fopen("output/heat3d/snapshot.bin", "wb");
 

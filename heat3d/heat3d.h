@@ -4,6 +4,10 @@
 #ifdef __cplusplus
 extern "C"
 {
+#include <cstddef>
+
+#else
+#include <stddef.h>
 #endif
 
 
@@ -16,10 +20,8 @@ void heat3d_alloc(size_t nx, size_t ny, size_t _nz);
 void heat3d_init(heat3d_init_fn func, double h);
 
 
-void heat3d_swap(void);
-
-
 void heat3d_destroy(void);
+
 
 extern double *current;
 extern double *next;

@@ -1,6 +1,6 @@
 #include <cstddef>
 #include <immintrin.h>
-#include "heat3d.h"
+#include "heat3d-core.h"
 
 
 extern "C" void heat3d_avx2(double r)
@@ -51,4 +51,7 @@ extern "C" void heat3d_avx2(double r)
             }
         }
     }
+
+    heat3d_swap();
+
 }
