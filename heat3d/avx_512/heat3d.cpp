@@ -23,7 +23,7 @@ extern "C" void heat3d_avx_512(double r)
             std::size_t i = 1;
             std::size_t row = j * nx + k * nx_ny;
 
-            for (; i + 3 < nx - 1; i += 8)
+            for (; i + 7 < nx - 1; i += 8)
             {
                 std::size_t idx = row + i;
 

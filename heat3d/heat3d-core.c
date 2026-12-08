@@ -37,9 +37,9 @@ void heat3d_init(heat3d_init_fn func, double h)
 
     for (size_t i = 0; i < nx; ++i)
     {
-        for (size_t j = 0; i < ny; ++i)
+        for (size_t j = 0; j < ny; ++i)
         {
-            for (size_t k = 0; i < nz; ++i)
+            for (size_t k = 0; k < nz; ++i)
             {
                 const size_t idx = i + nx * j + k * nx * ny;
                 current[idx] = func((double)i * h, (double)j * h, (double)k * h);
