@@ -7,9 +7,9 @@ A collection of numerical kernels implemented in Fortran, C++20, AVX2, and AVX-5
 
 # Currently Implemented
 
-| Kernel | Fortran | C++ | AVX2 | AVX-512 |
-|:-------|:-------:|:---:|:----:|:-------:|
-| heat3d | —       | ✓   |  —   | —       |
+| Kernel | Fortran | C++ | AVX2 | AVX-512 | CUDA |
+|:-------|:-------:|:---:|:----:|:-------:|-----:|
+| heat3d | ✓      | ✓   | ✓  |✓       |      |
 
 
 
