@@ -21,6 +21,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+set(SIMKERN_OUTPUT_DIR "${PROJECT_SOURCE_DIR}/output")
+
+file(MAKE_DIRECTORY
+        "${SIMKERN_OUTPUT_DIR}/heat3d"
+)
+
 include(cmake/simkern.cmake)
 
 find_package(benchmark CONFIG REQUIRED)
@@ -50,6 +56,20 @@ simkern_add_clang_backend(
         heat3d
         clang_vector
         SIMKERN_CLANG_VECTOR
+)
+
+simkern_add_backend(
+        heat3d
+        avx2
+        avx2/heat3d.cpp
+        SIMKERN_AVX2
+)
+
+simkern_add_backend(
+        heat3d
+        avx_512
+        avx_512/heat3d.cpp
+        SIMKERN_AVX_512
 )
 
 simkern_add_benchmark(
